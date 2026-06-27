@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f6f8;
+  --foreground: #1e293b;
+  --awaaz-primary: #1976d2;
+  --awaaz-primary-dark: #1565c0;
+  --sidebar: #1a2332;
+  --whatsapp: #25d366;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-awaaz-primary: var(--awaaz-primary);
+  --color-awaaz-primary-dark: var(--awaaz-primary-dark);
+  --color-sidebar: var(--sidebar);
+  --color-whatsapp: var(--whatsapp);
+  --color-page: #f4f6f8;
+  --font-sans: var(--font-roboto);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-roboto), Roboto, system-ui, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
