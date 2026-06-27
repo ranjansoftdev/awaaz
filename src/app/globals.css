@@ -1,12 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f6f8;
-  --foreground: #1e293b;
-  --awaaz-primary: #1976d2;
-  --awaaz-primary-dark: #1565c0;
-  --sidebar: #1a2332;
-  --whatsapp: #25d366;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --awaaz-primary: #0f766e;
+  --awaaz-primary-dark: #0d5c56;
+  --awaaz-primary-light: #14b8a6;
+  --awaaz-accent: #2dd4bf;
+  --sidebar-from: #0c4a42;
+  --sidebar-to: #0a3d36;
+  --whatsapp: #22c55e;
+  --chat-bg: #e7efe8;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --muted: #64748b;
 }
 
 @theme inline {
@@ -14,19 +21,114 @@
   --color-foreground: var(--foreground);
   --color-awaaz-primary: var(--awaaz-primary);
   --color-awaaz-primary-dark: var(--awaaz-primary-dark);
-  --color-sidebar: var(--sidebar);
+  --color-awaaz-primary-light: var(--awaaz-primary-light);
+  --color-awaaz-accent: var(--awaaz-accent);
+  --color-sidebar: var(--sidebar-from);
   --color-whatsapp: var(--whatsapp);
-  --color-page: #f4f6f8;
-  --font-sans: var(--font-roboto);
+  --color-page: #f1f5f9;
+  --color-chat-bg: var(--chat-bg);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-jakarta);
+  --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.06);
+  --shadow-card-hover: 0 10px 25px -5px rgb(15 23 42 / 0.08), 0 4px 10px -6px rgb(15 23 42 / 0.06);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-roboto), Roboto, system-ui, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 * {
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
+}
+
+.awaaz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.awaaz-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.awaaz-table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.awaaz-table thead {
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+}
+
+.awaaz-table thead th {
+  padding: 0.875rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.awaaz-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s ease;
+}
+
+.awaaz-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.awaaz-table tbody td {
+  padding: 0.75rem 0.875rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .awaaz-table tbody td {
+    padding: 0.875rem 1rem;
+  }
+}
+
+.awaaz-input {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.awaaz-input:focus {
+  border-color: var(--awaaz-primary);
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 0.12);
+}
+
+.awaaz-gradient-sidebar {
+  background: linear-gradient(180deg, var(--sidebar-from) 0%, var(--sidebar-to) 100%);
+}
+
+.awaaz-gradient-hero {
+  background: linear-gradient(135deg, #0c4a42 0%, #0f766e 50%, #134e4a 100%);
+}
+
+.chatmitra-table thead,
+.chatmitra-table thead th {
+  background: #f8fafc;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }

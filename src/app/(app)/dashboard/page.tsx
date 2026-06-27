@@ -1,106 +1,218 @@
-import { Header } from "@/components/layout/Header";
-import { StatCard } from "@/components/ui/StatCard";
-import { recentActivity, stats } from "@/lib/mock-data";
-import { ArrowRight, Plus, Send } from "lucide-react";
+import { businessProfile, credits } from "@/lib/mock-data";
+import { Button } from "@/components/ui/Button";
+import { Card, CardBody } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { StatusPill } from "@/components/ui/StatusPill";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Coins,
+  ExternalLink,
+  Gift,
+  MessageCircle,
+  Monitor,
+  Pencil,
+  Star,
+  Users,
+  Zap,
+} from "lucide-react";
 import Link from "next/link";
+
+const quickStats = [
+  { label: "Active Chats", value: "24", icon: MessageCircle, trend: "+12%" },
+  { label: "Contacts", value: "698", icon: Users, trend: "+3%" },
+  { label: "Campaigns", value: "1", icon: Zap, trend: "Live" },
+  { label: "Credits", value: "6.9K", icon: Coins, trend: "Healthy" },
+];
 
 export default function DashboardPage() {
   return (
-    <>
-      <Header title="Dashboard" />
-      <main className="flex-1 overflow-y-auto p-6">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-sm text-slate-500">Overview for Main Business</p>
-          </div>
-          <div className="flex gap-2">
-            <Link
-              href="/campaigns"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-            >
-              <Send className="h-4 w-4" />
-              New Campaign
-            </Link>
-            <Link
-              href="/chat"
-              className="inline-flex items-center gap-2 rounded-lg bg-awaaz-primary px-4 py-2 text-sm font-medium text-white hover:bg-awaaz-primary-dark"
-            >
-              <Plus className="h-4 w-4" />
-              Open Inbox
-            </Link>
-          </div>
-        </div>
+    <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+      <PageHeader
+        title="Dashboard"
+        description="Overview of your WhatsApp Business performance"
+        actions={
+          <Link href="/chat">
+            <Button>Open Live Chat</Button>
+          </Link>
+        }
+      />
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-semibold text-slate-900">Message Analytics</h2>
-              <select className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600">
-                <option>Last 7 days</option>
-                <option>Last 30 days</option>
-              </select>
-            </div>
-            <div className="flex h-48 items-end justify-between gap-2 px-2">
-              {[40, 65, 45, 80, 55, 90, 70].map((h, i) => (
-                <div key={i} className="flex flex-1 flex-col items-center gap-2">
-                  <div
-                    className="w-full rounded-t-md bg-awaaz-primary/80"
-                    style={{ height: `${h}%` }}
-                  />
-                  <span className="text-[10px] text-slate-400">
-                    {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]}
-                  </span>
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {quickStats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Card key={stat.label} hover className="p-5">
+              <div className="flex items-start justify-between">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-awaaz-primary/10">
+                  <Icon className="h-5 w-5 text-awaaz-primary" />
                 </div>
-              ))}
+                <span className="text-xs font-medium text-emerald-600">{stat.trend}</span>
+              </div>
+              <p className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm text-muted">{stat.label}</p>
+            </Card>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
+        <div className="space-y-6">
+          <Card className="overflow-hidden">
+            <div className="flex flex-col gap-4 bg-gradient-to-r from-amber-50 via-white to-white p-4 sm:flex-row sm:items-center sm:p-6">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100">
+                <Star className="h-6 w-6 text-amber-600" />
+              </div>
+              <div className="flex-1">
+                <h2 className="font-semibold text-slate-900">
+                  Share your experience on Trustpilot
+                </h2>
+                <p className="mt-1 text-sm text-muted">
+                  Help other businesses discover Awaaz with an honest review.
+                </p>
+              </div>
+              <Button variant="secondary" className="w-full shrink-0 sm:w-auto">
+                Leave a review
+                <ExternalLink className="h-4 w-4" />
+              </Button>
             </div>
-          </div>
+          </Card>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 font-semibold text-slate-900">Recent Activity</h2>
-            <ul className="space-y-4">
-              {recentActivity.map((item, i) => (
-                <li key={i} className="border-b border-slate-100 pb-4 last:border-0 last:pb-0">
-                  <p className="text-sm font-medium text-slate-900">{item.action}</p>
-                  <p className="mt-0.5 text-xs text-slate-500">{item.detail}</p>
-                  <p className="mt-1 text-[11px] text-slate-400">{item.time}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-6 rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-            <h2 className="font-semibold text-slate-900">Quick Actions</h2>
-            <Link href="/chat" className="flex items-center gap-1 text-sm text-awaaz-primary hover:underline">
-              View all <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-3">
             {[
-              { label: "Unread Chats", value: "12", href: "/chat", color: "text-whatsapp" },
-              { label: "Pending Templates", value: "3", href: "/templates", color: "text-amber-600" },
-              { label: "Scheduled Campaigns", value: "2", href: "/campaigns", color: "text-awaaz-primary" },
-              { label: "Credits Balance", value: "₹1,240", href: "/settings", color: "text-emerald-600" },
-            ].map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="rounded-lg border border-slate-200 p-4 transition-colors hover:border-awaaz-primary/30 hover:bg-blue-50/50"
-              >
-                <p className={`text-2xl font-bold ${item.color}`}>{item.value}</p>
-                <p className="mt-1 text-sm text-slate-600">{item.label}</p>
-              </Link>
-            ))}
+              {
+                icon: Monitor,
+                title: "Training Session",
+                desc: "Book a free onboarding call with our success team.",
+                cta: "Schedule call",
+                href: "#",
+              },
+              {
+                icon: Coins,
+                title: "Invite & Earn",
+                desc: "Refer businesses and earn conversation credits.",
+                cta: "Get referral link",
+                href: "/invite-earn",
+              },
+              {
+                icon: Gift,
+                title: "Earn Credits",
+                desc: "Complete tasks like reviews to unlock free messages.",
+                cta: "View rewards",
+                href: "#",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Card key={item.title} hover>
+                  <CardBody className="flex h-full flex-col">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100">
+                      <Icon className="h-5 w-5 text-awaaz-primary" />
+                    </div>
+                    <h3 className="mt-4 font-semibold text-slate-900">{item.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                      {item.desc}
+                    </p>
+                    <Link
+                      href={item.href}
+                      className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-awaaz-primary hover:underline"
+                    >
+                      {item.cta}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </CardBody>
+                </Card>
+              );
+            })}
           </div>
         </div>
-      </main>
-    </>
+
+        <div className="space-y-4">
+          <Card>
+            <CardBody>
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-100 to-orange-50 text-xl">
+                    🏪
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-slate-900">{businessProfile.name}</h3>
+                    <StatusPill variant="success" className="mt-1.5">
+                      Display name approved
+                    </StatusPill>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                >
+                  <Pencil className="h-4 w-4" />
+                </button>
+              </div>
+              <dl className="mt-5 space-y-3 text-sm">
+                <div>
+                  <dt className="text-muted">Phone</dt>
+                  <dd className="font-medium text-slate-800">{businessProfile.phone}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Category</dt>
+                  <dd className="font-medium text-slate-800">{businessProfile.category}</dd>
+                </div>
+              </dl>
+              <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+                {["business address", "email address", "website"].map((field) => (
+                  <button
+                    key={field}
+                    type="button"
+                    className="text-left text-sm font-medium text-awaaz-primary hover:underline"
+                  >
+                    + Add {field}
+                  </button>
+                ))}
+              </div>
+            </CardBody>
+          </Card>
+
+          <Card className="overflow-hidden">
+            <div className="bg-gradient-to-br from-awaaz-primary to-awaaz-primary-dark px-6 py-5 text-white">
+              <p className="text-sm font-medium text-white/80">Conversation credits</p>
+              <p className="mt-2 text-3xl font-bold tracking-tight">
+                {credits.balance.toLocaleString()}
+              </p>
+              <p className="mt-1 text-xs text-white/70">
+                {credits.currency}
+                {credits.ratePerCredit} per credit
+              </p>
+            </div>
+            <CardBody className="pt-4">
+              <Button className="w-full">Recharge credits</Button>
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
+                Platform fees apply per conversation. Meta API charges are billed separately.
+              </p>
+            </CardBody>
+          </Card>
+
+          <Card>
+            <button
+              type="button"
+              className="flex w-full items-center justify-between p-5 text-left"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50">
+                  <MessageCircle className="h-5 w-5 text-whatsapp" />
+                </div>
+                <div>
+                  <p className="font-semibold text-slate-900">WhatsApp Link & QR</p>
+                  <p className="text-xs text-muted">Shareable links and QR codes</p>
+                </div>
+              </div>
+              <ChevronDown className="h-4 w-4 text-slate-400" />
+            </button>
+          </Card>
+        </div>
+      </div>
+    </main>
   );
 }

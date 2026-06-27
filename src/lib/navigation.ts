@@ -1,15 +1,16 @@
 import {
   Bot,
+  CreditCard,
   FileText,
+  Gift,
   LayoutDashboard,
   MessageSquare,
   Plug,
   Send,
   Settings,
-  Tags,
+  Shield,
   Users,
-  Webhook,
-  Zap,
+  FolderKanban,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,26 +18,53 @@ export type NavItem = {
   label: string;
   href: string;
   icon: LucideIcon;
-  badge?: string;
 };
 
-export const mainNav: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Live Chat", href: "/chat", icon: MessageSquare, badge: "12" },
-  { label: "Customers", href: "/customers", icon: Users },
-  { label: "Campaigns", href: "/campaigns", icon: Send },
-  { label: "Templates", href: "/templates", icon: FileText },
-  { label: "Tags", href: "/tags", icon: Tags },
+export type NavGroup = {
+  title: string;
+  items: NavItem[];
+};
+
+export const navGroups: NavGroup[] = [
+  {
+    title: "Overview",
+    items: [
+      { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+      { label: "All Projects", href: "/projects", icon: FolderKanban },
+    ],
+  },
+  {
+    title: "Messaging",
+    items: [
+      { label: "Contacts", href: "/contacts", icon: Users },
+      { label: "Live Chat", href: "/chat", icon: MessageSquare },
+      { label: "Templates", href: "/templates", icon: FileText },
+      { label: "Campaigns", href: "/campaigns", icon: Send },
+    ],
+  },
+  {
+    title: "Automation",
+    items: [{ label: "AI Chatbot", href: "/chatbot", icon: Bot }],
+  },
+  {
+    title: "Account",
+    items: [
+      { label: "Bill & Pay", href: "/bill-pay", icon: CreditCard },
+      { label: "Integrations", href: "/integrations", icon: Plug },
+      { label: "Settings", href: "/settings", icon: Settings },
+      { label: "Role", href: "/role", icon: Shield },
+      { label: "Invite & Earn", href: "/invite-earn", icon: Gift },
+    ],
+  },
 ];
 
-export const automationNav: NavItem[] = [
-  { label: "Auto Reply", href: "/auto-reply", icon: Zap },
-  { label: "AI Chatbot", href: "/chatbot", icon: Bot },
-];
+export const mainNav: NavItem[] = navGroups.flatMap((g) => g.items);
 
-export const settingsNav: NavItem[] = [
-  { label: "Integrations", href: "/integrations", icon: Plug },
-  { label: "Webhooks & API", href: "/webhooks", icon: Webhook },
-  { label: "Team", href: "/team", icon: Users },
-  { label: "Settings", href: "/settings", icon: Settings },
+export const settingsSubNav = [
+  { label: "API Key", href: "/settings" },
+  { label: "Webhooks", href: "/settings/webhooks" },
+  { label: "Auto Reply", href: "/settings/auto-reply" },
+  { label: "Welcome Message", href: "/settings/welcome" },
+  { label: "Quick Reply", href: "/settings/quick-reply" },
+  { label: "Tags", href: "/settings/tags" },
 ];

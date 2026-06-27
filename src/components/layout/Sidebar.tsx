@@ -2,135 +2,91 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Mic2,
-} from "lucide-react";
-import { useState } from "react";
-import {
-  automationNav,
-  mainNav,
-  settingsNav,
-  type NavItem,
-} from "@/lib/navigation";
-
-function NavSection({
-  title,
-  items,
-  collapsed,
-}: {
-  title: string;
-  items: NavItem[];
-  collapsed: boolean;
-}) {
-  const pathname = usePathname();
-
-  return (
-    <div className="mb-6">
-      {!collapsed && (
-        <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          {title}
-        </p>
-      )}
-      <ul className="space-y-0.5">
-        {items.map((item) => {
-          const isActive = pathname === item.href;
-          const Icon = item.icon;
-
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                title={collapsed ? item.label : undefined}
-                className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? "bg-awaaz-primary text-white shadow-sm"
-                    : "text-slate-300 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                <Icon className="h-[18px] w-[18px] shrink-0" />
-                {!collapsed && (
-                  <>
-                    <span className="flex-1">{item.label}</span>
-                    {item.badge && (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                          isActive
-                            ? "bg-white/20 text-white"
-                            : "bg-whatsapp text-white"
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
-                  </>
-                )}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
+import { Mic2, X } from "lucide-react";
+import { navGroups } from "@/lib/navigation";
+import { useShell } from "@/components/layout/ShellContext";
+import { cn } from "@/lib/utils";
 
 export function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+  const pathname = usePathname();
+  const { sidebarOpen, setSidebarOpen } = useShell();
 
   return (
     <aside
-      className={`flex h-full flex-col border-r border-slate-800 bg-sidebar transition-all duration-200 ${
-        collapsed ? "w-[72px]" : "w-64"
-      }`}
-    >
-      <div className="flex h-16 items-center gap-3 border-b border-white/10 px-4">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-awaaz-primary">
-          <Mic2 className="h-5 w-5 text-white" />
-        </div>
-        {!collapsed && (
-          <div className="min-w-0">
-            <p className="truncate text-base font-bold text-white">Awaaz</p>
-            <p className="truncate text-[11px] text-slate-400">Vendor Admin</p>
-          </div>
-        )}
-      </div>
-
-      {!collapsed && (
-        <div className="border-b border-white/10 px-4 py-3">
-          <button
-            type="button"
-            className="flex w-full items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-left text-sm text-white hover:bg-white/10"
-          >
-            <div className="min-w-0">
-              <p className="truncate font-medium">Main Business</p>
-              <p className="truncate text-xs text-slate-400">+91 98765 00000</p>
-            </div>
-            <ChevronDown className="h-4 w-4 shrink-0 text-slate-400" />
-          </button>
-        </div>
+      className={cn(
+        "awaaz-gradient-sidebar fixed inset-y-0 left-0 z-50 flex w-[min(100vw-3rem,280px)] flex-col border-r border-white/5 shadow-2xl transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-64 lg:translate-x-0 lg:shadow-none",
+        sidebarOpen ? "translate-x-0" : "-translate-x-full"
       )}
-
-      <nav className="flex-1 overflow-y-auto px-3 py-4">
-        <NavSection title="Main" items={mainNav} collapsed={collapsed} />
-        <NavSection title="Automation" items={automationNav} collapsed={collapsed} />
-        <NavSection title="Manage" items={settingsNav} collapsed={collapsed} />
-      </nav>
-
-      <div className="border-t border-white/10 p-3">
+    >
+      <div className="flex h-14 items-center justify-between border-b border-white/10 px-4 sm:h-16 sm:px-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 shadow-inner ring-1 ring-white/20">
+            <Mic2 className="h-5 w-5 text-white" />
+          </div>
+          <div>
+            <p className="text-base font-bold tracking-tight text-white">Awaaz</p>
+            <p className="text-[11px] font-medium text-white/50">Business Console</p>
+          </div>
+        </div>
         <button
           type="button"
-          onClick={() => setCollapsed(!collapsed)}
-          className="flex w-full items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-white/10 hover:text-white"
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          onClick={() => setSidebarOpen(false)}
+          className="rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
+          aria-label="Close sidebar"
         >
-          {collapsed ? (
-            <ChevronRight className="h-5 w-5" />
-          ) : (
-            <ChevronLeft className="h-5 w-5" />
-          )}
+          <X className="h-5 w-5" />
         </button>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-3 py-4">
+        {navGroups.map((group) => (
+          <div key={group.title} className="mb-5 last:mb-0 sm:mb-6">
+            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-widest text-white/40">
+              {group.title}
+            </p>
+            <ul className="space-y-0.5">
+              {group.items.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  (item.href === "/settings" && pathname.startsWith("/settings"));
+                const Icon = item.icon;
+
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setSidebarOpen(false)}
+                      className={cn(
+                        "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
+                        isActive
+                          ? "bg-white/15 text-white shadow-sm ring-1 ring-white/10"
+                          : "text-white/65 hover:bg-white/8 hover:text-white"
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          "h-[18px] w-[18px] shrink-0 transition-colors",
+                          isActive ? "text-awaaz-accent" : "text-white/50 group-hover:text-white/80"
+                        )}
+                      />
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="ml-auto h-1.5 w-1.5 rounded-full bg-awaaz-accent" />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="border-t border-white/10 p-4">
+        <div className="rounded-xl bg-white/8 p-3 ring-1 ring-white/10">
+          <p className="text-xs font-medium text-white/90">Need help?</p>
+          <p className="mt-0.5 text-[11px] text-white/50">+91 94088 66594</p>
+        </div>
       </div>
     </aside>
   );
